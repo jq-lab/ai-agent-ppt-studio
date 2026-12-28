@@ -1,0 +1,57 @@
+{
+  "project": "灵犀 AI Agent 2.0 · 2026 Q3 升级效能复盘",
+  "cycle": "2026.07.01 - 2026.09.30 (Q3)",
+  "note": "本数据为 AI 产品复盘演示用脱敏示例集，所有加权指标与财务账本严格自洽闭环。",
+  "headline_kpis": {
+    "resolution_rate": {"v1_q2": 51.2, "target": 68.0, "v2_q3": 75.4, "unit": "%", "plain_meaning": "每 4 个顾客找客服，3 个由 AI 直接搞定"},
+    "hallucination_rate": {"v1_q2": 6.4, "target": 3.0, "v2_q3": 1.6, "unit": "%", "plain_meaning": "每 100 次回复从错 6.4 次压到仅错 1.6 次"},
+    "csat": {"v1_q2": 76.5, "target": 82.0, "v2_q3": 87.6, "unit": "%", "plain_meaning": "用户点赞好评比例"},
+    "ttft_sec": {"v1_q2": 2.40, "target": 1.50, "v2_q3": 1.12, "unit": "s", "plain_meaning": "用户发消息后 1 秒内出字"},
+    "p95_latency_sec": {"v1_q2": 4.60, "target": 3.50, "v2_q3": 2.85, "unit": "s", "plain_meaning": "完整回复结束时间"},
+    "cost_per_session_cny": {"v1_q2": 0.145, "target": 0.120, "v2_q3": 0.085, "unit": "CNY", "plain_meaning": "AI 聊一单只花 8 分 5 厘，比人工便宜 36 倍"}
+  },
+  "finance_cny_10k": {
+    "budget_plan": 100.00,
+    "actual_spend": 96.40,
+    "budget_saved": 3.60,
+    "breakdown": {
+      "llm_api_compute": {"spend": 45.75, "share_pct": 47.5},
+      "kb_and_tool_dev": {"spend": 23.15, "share_pct": 24.0},
+      "eval_and_qa": {"spend": 18.50, "share_pct": 19.2},
+      "guardrails_monitoring": {"spend": 9.00, "share_pct": 9.3}
+    },
+    "human_tickets_deflected_10k": 138.0,
+    "human_cost_per_ticket_cny": 3.10,
+    "direct_labor_savings": 427.80,
+    "direct_roi": "1 : 4.44",
+    "presales_gmv_bonus": 680.0
+  },
+  "scenarios": [
+    {"name": "售后退换货办理", "traffic_pct": 26.0, "monthly_resolution_pct": [44.0, 68.0, 77.0, 83.0], "q3_avg_pct": 76.0, "hallucination_pct": 1.5, "cost_cny": 0.088},
+    {"name": "订单与物流查询", "traffic_pct": 34.0, "monthly_resolution_pct": [64.0, 84.5, 89.0, 92.0], "q3_avg_pct": 88.5, "hallucination_pct": 0.6, "cost_cny": 0.042},
+    {"name": "售前导购与对比", "traffic_pct": 20.0, "monthly_resolution_pct": [45.0, 62.5, 69.0, 74.0], "q3_avg_pct": 68.5, "hallucination_pct": 2.4, "cost_cny": 0.115},
+    {"name": "复杂客诉与赔付", "traffic_pct": 12.0, "monthly_resolution_pct": [36.0, 41.0, 43.0, 43.5], "q3_avg_pct": 42.5, "hallucination_pct": 4.0, "cost_cny": 0.168, "bottleneck": true},
+    {"name": "账号与发票自助", "traffic_pct": 8.0, "monthly_resolution_pct": [58.5, 80.0, 84.5, 87.5], "q3_avg_pct": 84.0, "hallucination_pct": 0.9, "cost_cny": 0.055}
+  ],
+  "routing_strategy": {
+    "light_model_share_pct": 68.0,
+    "light_model_cost_cny": 0.038,
+    "semantic_cache_hit_pct": 24.0,
+    "flagship_model_share_pct": 32.0,
+    "flagship_model_cost_cny": 0.184,
+    "confidence_guardrail": 0.72,
+    "quarterly_compute_saved_10k": 28.8
+  },
+  "root_causes_pct": {
+    "outdated_kb_rules": 37.9,
+    "complex_emotion_multiturn": 27.1,
+    "tool_api_timeout": 20.8,
+    "compensation_boundary": 14.2
+  },
+  "q4_targets": {
+    "hallucination_max_pct": 1.2,
+    "complaint_csat_min_pct": 85.0,
+    "cost_per_session_max_cny": 0.065,
+    "roi_target": "1 : 5.5+"
+  }
+}
